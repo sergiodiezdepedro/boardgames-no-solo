@@ -74,6 +74,7 @@ const games = [
   ["Knarr", "379629", "3"],
   ["Feudum", "163839", "4"],
   ["Schadenfreude", "324711", "4"],
+  ["Colosseum: The Grand Spectacle", "447850", "5-6", "*"],
 ];
 
 games.sort(([nameA], [nameB]) =>
