@@ -247,26 +247,42 @@
 }
 
 @layer components {
-  .icon-button {
-    display: grid;
-    width: 38px;
-    aspect-ratio: 1;
-    place-items: center;
-    border: 1px solid var(--line);
-    border-radius: 50%;
+  .theme-switch {
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    border: 1px solid var(--muted);
+    border-radius: 999px;
     background: var(--surface);
+  }
+  .theme-option {
+    display: flex;
+    min-height: 28px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
     cursor: pointer;
+    font-size: 11px;
+    line-height: 1;
     transition:
-      border-color 160ms ease,
-      transform 160ms ease;
+      background-color 160ms ease,
+      color 160ms ease;
   }
-  .icon-button:hover {
-    border-color: var(--accent);
-    transform: rotate(-8deg);
+  .theme-option[aria-pressed="true"] {
+    background: #d9bd43;
+    color: #1e211d;
   }
-  .icon-button svg {
-    width: 17px;
-    height: 17px;
+  .theme-option:not([aria-pressed="true"]):hover {
+    background: color-mix(in srgb, var(--ink) 9%, transparent);
+  }
+  .theme-option svg {
+    width: 14px;
+    height: 14px;
   }
   .back-to-top {
     position: fixed;

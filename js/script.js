@@ -47,29 +47,29 @@ function renderGames() {
 search.addEventListener("input", renderGames);
 renderGames();
 
-const themeButton = document.querySelector("#theme-toggle");
-const themeIcon = document.querySelector("#theme-icon");
+const themeOptions = document.querySelectorAll("[data-theme-option]");
 const savedTheme = localStorage.getItem("juegos-theme");
-const themeIcons = {
-  dark: '<path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/>',
-  light:
-    '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
-};
 
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]').content =
     theme === "dark" ? "#1e211d" : "#f2f0e9";
-  themeIcon.innerHTML = themeIcons[theme];
+  themeOptions.forEach((option) => {
+    option.setAttribute(
+      "aria-pressed",
+      String(option.dataset.themeOption === theme),
+    );
+  });
 }
 
 applyTheme(savedTheme === "light" ? "light" : "dark");
 
-themeButton.addEventListener("click", () => {
-  const current = document.documentElement.dataset.theme;
-  const next = current === "dark" ? "light" : "dark";
-  applyTheme(next);
-  localStorage.setItem("juegos-theme", next);
+themeOptions.forEach((option) => {
+  option.addEventListener("click", () => {
+    const theme = option.dataset.themeOption;
+    applyTheme(theme);
+    localStorage.setItem("juegos-theme", theme);
+  });
 });
 
 const backToTopButton = document.querySelector("#back-to-top");
