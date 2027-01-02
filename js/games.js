@@ -69,7 +69,6 @@ const games = [
   ["Seasons", "108745", "2"],
   ["Trajano", "102680", "4"],
   ["Age of Steam", "4098", "4-5"],
-  ["Nippon: Zaibatsu", "434367", "4", "*"],
   ["Carson City: Big Box", "177352", "4", "*"],
   ["Knarr", "379629", "3"],
   ["Feudum", "163839", "4"],
